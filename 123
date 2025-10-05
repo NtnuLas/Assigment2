@@ -1,0 +1,11 @@
+CREATE VIEW trip_enriched AS
+SELECT
+  t.*,
+  GREATEST(n_points-1,0)*15 AS duration_sec,
+  CASE
+    WHEN HOUR(start_time) < 6  THEN '00-06'
+    WHEN HOUR(start_time) < 12 THEN '06-12'
+    WHEN HOUR(start_time) < 18 THEN '12-18'
+    ELSE '18-24'
+  END AS time_band
+FROM trip t;
